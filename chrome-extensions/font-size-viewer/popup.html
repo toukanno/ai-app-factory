@@ -1,17 +1,21 @@
 <!doctype html>
-<html lang="ja">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Font Size Viewer</title>
     <link rel="stylesheet" href="popup.css" />
   </head>
   <body>
     <main>
       <h1>Font Size Viewer</h1>
-      <p>この拡張機能の基本UIです。必要な機能をここから追加してください。</p>
-      <button id="runButton">Run</button>
-      <p id="result"></p>
+      <div class="row">
+        <span>Enable overlay</span>
+        <label class="switch">
+          <input type="checkbox" id="toggle" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+      <p class="hint">Hover any text on the page to see font-size, line-height, weight, family and color.</p>
     </main>
     <script src="popup.js"></script>
   </body>

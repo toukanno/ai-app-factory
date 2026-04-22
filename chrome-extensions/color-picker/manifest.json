@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
   "name": "Color Picker",
-  "version": "0.1.0",
-  "description": "Starter extension for Color Picker.",
+  "version": "1.0.0",
+  "description": "Pick colors from any web page with EyeDropper. Keeps a history and copies HEX/RGB/HSL.",
+  "permissions": ["storage"],
   "action": {
     "default_popup": "popup.html",
     "default_title": "Color Picker"

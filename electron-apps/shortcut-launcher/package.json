@@ -1,10 +1,13 @@
 {
   "name": "shortcut-launcher",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "main": "main.js",
   "scripts": {
     "start": "electron ."
   },
-  "description": "Starter for Shortcut Launcher"
+  "description": "Keyboard-driven launcher for URLs, files, and commands.",
+  "devDependencies": {
+    "electron": "^30.0.0"
+  }
 }

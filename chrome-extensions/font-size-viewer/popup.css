@@ -1,28 +1,13 @@
-body {
-  margin: 0;
-  font-family: system-ui, sans-serif;
-  min-width: 280px;
-}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: #18181b; color: #f4f4f5; min-width: 260px; }
+main { padding: 16px; }
+h1 { font-size: 14px; margin: 0 0 12px; }
+.row { display: flex; justify-content: space-between; align-items: center; }
+.hint { margin-top: 14px; font-size: 11px; color: #71717a; line-height: 1.4; }
 
-main {
-  padding: 12px;
-}
-
-h1 {
-  font-size: 16px;
-  margin: 0 0 8px;
-}
-
-p {
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-button {
-  border: none;
-  border-radius: 6px;
-  background: #1f6feb;
-  color: white;
-  padding: 6px 12px;
-  cursor: pointer;
-}
+.switch { position: relative; width: 40px; height: 22px; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; inset: 0; background: #3f3f46; border-radius: 22px; cursor: pointer; transition: background .2s; }
+.slider::before { content: ""; position: absolute; left: 3px; top: 3px; width: 16px; height: 16px; background: #f4f4f5; border-radius: 50%; transition: transform .2s; }
+.switch input:checked + .slider { background: #fbbf24; }
+.switch input:checked + .slider::before { transform: translateX(18px); }

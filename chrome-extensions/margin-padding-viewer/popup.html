@@ -1,17 +1,25 @@
 <!doctype html>
-<html lang="ja">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Margin Padding Viewer</title>
     <link rel="stylesheet" href="popup.css" />
   </head>
   <body>
     <main>
-      <h1>Margin Padding Viewer</h1>
-      <p>この拡張機能の基本UIです。必要な機能をここから追加してください。</p>
-      <button id="runButton">Run</button>
-      <p id="result"></p>
+      <h1>Margin / Padding Viewer</h1>
+      <div class="row">
+        <span>Enable overlay</span>
+        <label class="switch">
+          <input type="checkbox" id="toggle" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+      <ul class="legend">
+        <li><i style="background:rgba(246,178,107,.5)"></i>margin</li>
+        <li><i style="background:rgba(147,196,125,.55)"></i>padding</li>
+        <li><i style="background:rgba(111,168,220,.45)"></i>content</li>
+      </ul>
     </main>
     <script src="popup.js"></script>
   </body>

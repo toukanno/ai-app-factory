@@ -1,10 +1,13 @@
 {
   "name": "image-compressor",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "main": "main.js",
   "scripts": {
     "start": "electron ."
   },
-  "description": "Starter for Image Compressor"
+  "description": "Drag-and-drop image compressor with quality/resize controls and batch save.",
+  "devDependencies": {
+    "electron": "^30.0.0"
+  }
 }
