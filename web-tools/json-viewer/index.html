@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,10 +7,18 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <h1>JSON Viewer</h1>
-    <textarea id="input" placeholder='{"hello":"world"}'></textarea>
-    <button id="format">整形</button>
-    <pre id="output"></pre>
+    <main>
+      <h1>JSON Viewer</h1>
+      <div class="toolbar">
+        <button id="sample">Load sample</button>
+        <button id="expand">Expand all</button>
+        <button id="collapse">Collapse all</button>
+        <input id="search" placeholder="Search keys/values…" />
+      </div>
+      <textarea id="input" placeholder='Paste JSON here…'></textarea>
+      <div class="status" id="status">Paste JSON to render a collapsible tree</div>
+      <section id="tree"></section>
+    </main>
     <script src="app.js"></script>
   </body>
 </html>

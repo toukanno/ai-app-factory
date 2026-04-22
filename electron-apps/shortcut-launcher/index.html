@@ -1,16 +1,41 @@
 <!doctype html>
-<html lang="ja">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Shortcut Launcher</title>
-    <style>
-      body { font-family: system-ui, sans-serif; margin: 24px; }
-      h1 { margin-bottom: 8px; }
-    </style>
+    <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <h1>Shortcut Launcher</h1>
-    <p>Electronアプリの土台ができています。ここに機能を追加してください。</p>
+    <header>
+      <input id="search" placeholder="Search shortcuts…" autofocus />
+      <button id="add">+ New</button>
+    </header>
+    <ul id="list"></ul>
+
+    <dialog id="editor">
+      <form method="dialog">
+        <h2 id="editor-title">New shortcut</h2>
+        <label>Name <input id="f-name" required /></label>
+        <label>Type
+          <select id="f-type">
+            <option value="url">URL</option>
+            <option value="file">File / Folder</option>
+            <option value="command">Command</option>
+          </select>
+        </label>
+        <label>Target
+          <div class="target-row">
+            <input id="f-target" required />
+            <button type="button" id="browse" title="Browse file">…</button>
+          </div>
+        </label>
+        <label>Hotkey (single key) <input id="f-key" maxlength="1" placeholder="e.g. g" /></label>
+        <menu>
+          <button value="cancel">Cancel</button>
+          <button id="save-btn" value="save" class="primary">Save</button>
+        </menu>
+      </form>
+    </dialog>
+    <script src="renderer.js"></script>
   </body>
 </html>

@@ -1,28 +1,61 @@
+* { box-sizing: border-box; }
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
-  min-width: 280px;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #18181b;
+  color: #f4f4f5;
+  width: 280px;
 }
+main { padding: 16px; }
+h1 { font-size: 14px; margin: 0 0 12px; }
+h2 { font-size: 12px; margin: 0; color: #a1a1aa; font-weight: 500; }
 
-main {
-  padding: 12px;
-}
-
-h1 {
-  font-size: 16px;
-  margin: 0 0 8px;
-}
-
-p {
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-button {
+.pick-btn {
+  width: 100%;
+  padding: 10px 12px;
   border: none;
-  border-radius: 6px;
-  background: #1f6feb;
-  color: white;
-  padding: 6px 12px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #a78bfa, #67e8f9);
+  color: #18181b;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.pick-btn:hover { filter: brightness(1.05); }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: #18181b; }
+
+.current { margin-top: 14px; display: flex; gap: 10px; align-items: center; }
+.current.hidden { display: none; }
+.swatch {
+  width: 56px; height: 56px; border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.1);
+  flex-shrink: 0;
+}
+.codes { display: grid; gap: 4px; flex: 1; }
+.code {
+  background: #27272a; color: #f4f4f5; border: 1px solid #3f3f46;
+  border-radius: 6px; padding: 4px 8px; font-size: 11px;
+  font-family: "SF Mono", ui-monospace, monospace;
+  cursor: pointer; display: flex; justify-content: space-between; gap: 8px;
+}
+.code:hover { border-color: #a78bfa; }
+.code b { color: #a1a1aa; font-weight: 500; }
+.code.copied { border-color: #67e8f9; color: #67e8f9; }
+
+.error { color: #f87171; font-size: 11px; margin-top: 10px; min-height: 14px; }
+
+.history { margin-top: 18px; }
+.history header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.clear { background: transparent; border: none; color: #71717a; font-size: 11px; cursor: pointer; padding: 0; }
+.clear:hover { color: #f4f4f5; }
+
+.palette { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
+.palette .chip {
+  aspect-ratio: 1 / 1;
+  border-radius: 4px;
+  border: 1px solid rgba(255,255,255,0.08);
   cursor: pointer;
 }
+.palette .chip:hover { transform: scale(1.1); }
+.palette .empty { color: #52525b; font-size: 11px; grid-column: 1 / -1; text-align: center; padding: 8px 0; }

@@ -1,10 +1,18 @@
 {
   "manifest_version": 3,
-  "name": "Css Inspector",
-  "version": "0.1.0",
-  "description": "Starter extension for Css Inspector.",
+  "name": "CSS Inspector",
+  "version": "1.0.0",
+  "description": "Hover over any element to inspect its CSS — margin, padding, font-size, and dimensions.",
+  "permissions": ["activeTab"],
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Css Inspector"
-  }
+    "default_title": "CSS Inspector"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"]
+    }
+  ]
 }

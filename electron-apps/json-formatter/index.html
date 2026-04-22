@@ -1,16 +1,39 @@
 <!doctype html>
-<html lang="ja">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Json Formatter</title>
-    <style>
-      body { font-family: system-ui, sans-serif; margin: 24px; }
-      h1 { margin-bottom: 8px; }
-    </style>
+    <title>JSON Formatter</title>
+    <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <h1>Json Formatter</h1>
-    <p>Electronアプリの土台ができています。ここに機能を追加してください。</p>
+    <header>
+      <h1>JSON Formatter</h1>
+      <div class="actions">
+        <button id="open">Open…</button>
+        <button id="format">Format</button>
+        <button id="minify">Minify</button>
+        <button id="sort">Sort keys</button>
+        <label>Indent
+          <select id="indent">
+            <option value="2" selected>2 spaces</option>
+            <option value="4">4 spaces</option>
+            <option value="tab">tab</option>
+          </select>
+        </label>
+        <button id="copy">Copy</button>
+        <button id="save">Save…</button>
+      </div>
+    </header>
+    <main>
+      <textarea id="editor" spellcheck="false" placeholder='Paste or type JSON here…'></textarea>
+      <section id="viewer">
+        <div id="tree"></div>
+      </section>
+    </main>
+    <footer>
+      <span id="status">Ready</span>
+      <span id="stats"></span>
+    </footer>
+    <script src="renderer.js"></script>
   </body>
 </html>

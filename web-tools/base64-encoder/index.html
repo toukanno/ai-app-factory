@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,13 +7,50 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <h1>Base64 Encoder</h1>
-    <textarea id="input" placeholder="文字列を入力"></textarea>
-    <div>
-      <button id="encode">Encode</button>
-      <button id="decode">Decode</button>
-    </div>
-    <pre id="output"></pre>
+    <main>
+      <h1>Base64 Encoder</h1>
+      <div class="tabs">
+        <button class="tab active" data-mode="text">Text</button>
+        <button class="tab" data-mode="file">File</button>
+      </div>
+
+      <section id="text-mode">
+        <div class="panels">
+          <div class="panel">
+            <label>Plain text</label>
+            <textarea id="plain" placeholder="Enter text…"></textarea>
+          </div>
+          <div class="panel">
+            <label>Base64</label>
+            <textarea id="b64" placeholder="Base64 string…"></textarea>
+          </div>
+        </div>
+        <div class="controls">
+          <label class="check"><input type="checkbox" id="url-safe" /> URL-safe</label>
+          <button id="encode">Encode →</button>
+          <button id="decode">← Decode</button>
+          <button id="copy-b64">Copy Base64</button>
+          <button id="copy-plain">Copy Plain</button>
+          <button id="clear">Clear</button>
+        </div>
+      </section>
+
+      <section id="file-mode" class="hidden">
+        <div id="drop" class="drop">
+          <p>Drop a file here or click to choose</p>
+          <input id="file" type="file" hidden />
+        </div>
+        <div id="file-info" class="file-info"></div>
+        <textarea id="file-b64" placeholder="Base64 of selected file appears here…" readonly></textarea>
+        <div class="controls">
+          <label class="check"><input type="checkbox" id="data-url" checked /> data: URL</label>
+          <button id="copy-file-b64">Copy</button>
+          <button id="download-file">Download decoded</button>
+        </div>
+      </section>
+
+      <div class="status" id="status">Ready</div>
+    </main>
     <script src="app.js"></script>
   </body>
 </html>

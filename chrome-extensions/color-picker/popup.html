@@ -1,17 +1,33 @@
 <!doctype html>
-<html lang="ja">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Color Picker</title>
     <link rel="stylesheet" href="popup.css" />
   </head>
   <body>
     <main>
       <h1>Color Picker</h1>
-      <p>この拡張機能の基本UIです。必要な機能をここから追加してください。</p>
-      <button id="runButton">Run</button>
-      <p id="result"></p>
+      <button id="pick" class="pick-btn">
+        <span class="dot"></span>
+        Pick color from page
+      </button>
+      <div id="current" class="current hidden">
+        <div class="swatch" id="swatch"></div>
+        <div class="codes">
+          <button class="code" data-format="hex" title="Click to copy"><b>HEX</b><span id="hex">—</span></button>
+          <button class="code" data-format="rgb" title="Click to copy"><b>RGB</b><span id="rgb">—</span></button>
+          <button class="code" data-format="hsl" title="Click to copy"><b>HSL</b><span id="hsl">—</span></button>
+        </div>
+      </div>
+      <div id="error" class="error"></div>
+      <section class="history">
+        <header>
+          <h2>History</h2>
+          <button id="clear" class="clear">Clear</button>
+        </header>
+        <div id="palette" class="palette"></div>
+      </section>
     </main>
     <script src="popup.js"></script>
   </body>

@@ -1,10 +1,13 @@
 {
   "name": "markdown-editor",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "main": "main.js",
   "scripts": {
     "start": "electron ."
   },
-  "description": "Starter for Markdown Editor"
+  "description": "Split-pane Markdown editor with live preview and file save/open.",
+  "devDependencies": {
+    "electron": "^30.0.0"
+  }
 }

@@ -1,16 +1,21 @@
 <!doctype html>
-<html lang="ja">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Markdown Editor</title>
-    <style>
-      body { font-family: system-ui, sans-serif; margin: 24px; }
-      h1 { margin-bottom: 8px; }
-    </style>
+    <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <h1>Markdown Editor</h1>
-    <p>Electronアプリの土台ができています。ここに機能を追加してください。</p>
+    <header>
+      <span class="title" id="title">Untitled.md</span>
+      <span class="status" id="status"></span>
+    </header>
+    <main>
+      <textarea id="editor" spellcheck="false" placeholder="# Hello
+
+Type markdown here…"></textarea>
+      <article id="preview"></article>
+    </main>
+    <script src="renderer.js"></script>
   </body>
 </html>
