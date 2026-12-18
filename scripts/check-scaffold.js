@@ -10,11 +10,15 @@ const paths = [
   'electron-apps/json-formatter/package.json',
   'web-tools/regex-tester/index.html',
   'web-tools/json-viewer/index.html',
-  'web-tools/base64-encoder/index.html'
+  'web-tools/base64-encoder/index.html',
+  'index.html',
+  'portal/app.mjs',
+  'portal/tools.mjs',
+  'portal/style.css'
 ];
 const missing = paths.filter((p) => !fs.existsSync(p));
 if (missing.length) {
   console.error('Missing scaffold files:\n' + missing.join('\n'));
   process.exit(1);
 }
-console.log('Scaffold check passed. All app stubs exist.');
+console.log('Scaffold check passed. All app entry points and portal files exist.');

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ブラウザで使える開発者向けユーティリティ集">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>AI App Factory — Developer Tools</title>
+<link rel="stylesheet" href="portal/style.css">
+<script type="module" src="portal/app.mjs"></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="#catalog"><span class="mark" aria-hidden="true">⌘</span> AI App Factory</a><a class="repo" href="https://github.com/toukanno/ai-app-factory">GitHub ↗</a></header>
+<main>
+<section class="intro" id="catalog"><p class="eyebrow">DEVELOPER TOOLKIT</p><h1>開発に、ひとつの作業場を。</h1><p>日々の開発作業を、ブラウザで完結。入力したデータはこのポータルから外部に送信されません。</p></section>
+<div class="catalog-bar"><label for="search">ツールを探す</label><input id="search" type="search" placeholder="名前・用途で検索" autocomplete="off"><div class="filters" role="group" aria-label="種類の絞り込み"><button data-filter="all" aria-pressed="true">すべて</button><button data-filter="web" aria-pressed="false">Web</button><button data-filter="desktop" aria-pressed="false">Desktop</button><button data-filter="extension" aria-pressed="false">Extension</button></div></div>
+<div id="tools" class="cards"></div><p id="empty" hidden>該当するツールがありません。</p>
+<section id="workspace" hidden aria-labelledby="tool-title"><div class="workspace-head"><div><a href="#catalog">↑ 一覧へ戻る</a><h2 id="tool-title" tabindex="-1"></h2><p id="tool-description"></p></div><button id="close-tool" type="button">閉じる</button></div><form id="tool-form"><div id="fields"></div><div class="actions"><button class="primary" type="submit" id="run">実行</button><button type="button" id="clear">クリア</button></div></form><label for="output">結果</label><textarea id="output" rows="10" readonly placeholder="実行結果がここに表示されます"></textarea><div class="actions"><button id="copy" disabled type="button">結果をコピー</button><p id="status" role="status" aria-live="polite"></p></div></section>
+</main>
+<footer><span>AI App Factory</span><span>Web ツールは無料・登録不要</span></footer>
+</body>
+</html>

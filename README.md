@@ -1,7 +1,36 @@
 # AI App Factory
 
 AIと一緒にアプリを量産するためのモノレポです。
-「Chrome Extensions」「Electron Apps」「Web Tools」の3カテゴリで計11本のアプリを揃えています。
+「Chrome Extensions」「Electron Apps」「Web Tools」の3カテゴリで既存の11本のアプリに Web ツール5本を追加した、計16本のツール集です。
+
+## Developer Tools Portal
+
+リポジトリのルートにあるポータルは、全16ツールの検索・種類別絞り込みを提供します。
+新規 Web ツールはブラウザのみで処理し、入力内容を送信・保存しません。
+
+| ツール | 機能 |
+|---|---|
+| JWT デコーダー | ヘッダー・ペイロードのデコード（署名検証なし） |
+| UUID 生成 | UUID v4 を最大100件まとめて生成 |
+| JSON 差分比較 | 追加・削除・変更を JSON Pointer で表示 |
+| Cron 式ジェネレーター | 標準5フィールドの cron 式を生成 |
+| SQL 簡易整形 | 基本的な SQL 句で改行（構文検証・実行なし） |
+
+### ローカルで開く
+
+Node.js 20 以上でテストを実行できます。ポータル本体には依存パッケージがありません。
+ブラウザの ES Modules を利用するため、HTTP サーバー経由で開いてください。
+
+```bash
+python3 -m http.server 8000
+```
+
+http://localhost:8000 を開きます。既存の Desktop / Chrome Extension は各アプリの手順に従ってインストールしてください。
+
+### GitHub Pages で公開する場合
+
+Settings → Pages → Build and deployment で「Deploy from a branch」、main / (root) を選択してください。
+公開 URL は https://toukanno.github.io/ai-app-factory/ になります（設定後）。
 
 ## Structure
 
@@ -28,9 +57,10 @@ web-tools/
 
 ```bash
 npm run check
+npm test
 ```
 
-各アプリの必須ファイルが揃っているかを確認します。
+既存アプリの必須ファイルと追加したWebツールのユニットテストを確認します。
 
 ## 動かし方
 

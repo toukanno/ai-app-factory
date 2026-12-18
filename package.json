@@ -2,8 +2,9 @@
   "name": "ai-app-factory",
   "private": true,
   "version": "0.1.0",
-  "description": "Monorepo scaffold for AI App Factory projects",
+  "description": "Developer tool catalog and browser utilities",
   "scripts": {
-    "check": "node scripts/check-scaffold.js"
+    "check": "node scripts/check-scaffold.js",
+    "test": "node --test tests/*.test.mjs"
   }
 }
