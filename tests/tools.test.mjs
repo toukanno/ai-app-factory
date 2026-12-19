@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {decodeJwt, generateUuids, diffJson, makeCron, formatSql} from '../portal/tools.mjs';
+const token = (a,b) => [a,b].map(x=>Buffer.from(JSON.stringify(x)).toString('base64url')).join('.')+'.';
+test('JWT decodes Unicode, does not validate signature',()=>assert.deepEqual(decodeJwt(token({alg:'none'},{name:'正吉'})),{header:{alg:'none'},payload:{name:'正吉'}}));
+test('JWT rejects malformed data and non-object claims',()=>{for(const value of ['a.b','a.b.c','a.b.!',token([],{}),token({},1)])assert.throws(()=>decodeJwt(value));});
+test('UUIDs are unique and RFC 4122 v4 shaped',()=>{const values=generateUuids(100);assert.equal(new Set(values).size,100);for(const value of values)assert.match(value,/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/);});
+test('UUID count rejects invalid limits',()=>{for(const n of [0,101,1.5,NaN])assert.throws(()=>generateUuids(n));});
+test('JSON diff handles additions, deletions, nested changes and escaped paths',()=>assert.deepEqual(diffJson('{"a/b":{"~":1},"gone":true}','{"a/b":{"~":2},"new":null}'),[{type:'変更',path:'/a~1b/~0',before:1,after:2},{type:'削除',path:'/gone',before:true},{type:'追加',path:'/new',after:null}]));
+test('JSON diff supports array indices and root replacements',()=>{assert.deepEqual(diffJson('[1]','[1,2]'),[{type:'追加',path:'/1',after:2}]);assert.deepEqual(diffJson('1','null'),[{type:'変更',path:'',before:1,after:null}]);assert.deepEqual(diffJson('{"x":1,"y":2}','{"y":2,"x":1}'),[]);assert.throws(()=>diffJson('{','{}'));});
+const cron={minute:'*/15',hour:'9-17',day:'*',month:'1,6',weekday:'1-5'};
+test('cron handles ranges, lists and steps',()=>assert.equal(makeCron(cron),'*/15 9-17 * 1,6 1-5'));
+test('cron rejects out-of-range fields and invalid steps',()=>{for(const minute of ['60','*/0','9-2','3/2','*,','-1'])assert.throws(()=>makeCron({...cron,minute}));});
+test('SQL lays out simple clauses preserving string content and comments',()=>assert.equal(formatSql("SELECT id, 'FROM  WHERE' FROM users -- query\nWHERE x = 1 ORDER BY id;"),"SELECT id, 'FROM  WHERE'\nFROM users -- query\nWHERE x = 1\nORDER BY id;"));
+test('SQL retains join phrases and nested subqueries',()=>assert.equal(formatSql('SELECT x FROM t LEFT OUTER JOIN u ON t.id=u.id WHERE x IN (SELECT x FROM z)'), 'SELECT x\nFROM t\nLEFT OUTER JOIN u\nON t.id=u.id\nWHERE x IN (SELECT x FROM z)'));
+test('SQL rejects unsupported quoting and unclosed quotes',()=>{for(const q of ["SELECT 'oops","SELECT $$x$$","SELECT [name] FROM t"])assert.throws(()=>formatSql(q));});
